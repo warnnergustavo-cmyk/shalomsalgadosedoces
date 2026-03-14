@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shalom Salgados & Doces - Sabor que alimenta o corpo e a alma. Mini pizzas, salgados, doces e bombons gourmet em Betim/MG.">
+    <title>Shalom Salgados & Doces | Sabor e Bênção</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy-dark: #0A1628;
+            --navy-medium: #132340;
+            --gold-primary: #C9A227;
+            --gold-light: #F0D060;
+            --gold-dark: #8B6914;
+            --white: #FFFFFF;
+            --gray-light: #F5F5F5;
+            --shadow-gold: rgba(201, 162, 39, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--navy-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--gold-primary), var(--gold-dark));
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-light);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--navy-dark);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--gold-primary);
+            transition: all 0.3s ease;
+            padding: 1rem 0;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 22, 40, 0.98);
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 20px var(--shadow-gold);
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo img {
+            height: 60px;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar.scrolled .navbar-logo img {
+            height: 50px;
+        }
+
+        .navbar-logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .navbar-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: width 0.3s ease;
+        }
+
+        .navbar-menu a:hover {
+            color: var(--gold-light);
+        }
+
+        .navbar-menu a:hover::after {
+            width: 100%;
+        }
+
+        .navbar-whatsapp {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--navy-dark);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--shadow-gold);
+        }
+
+        .navbar-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px var(--shadow-gold);
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-medium) 100%);
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--gray-light);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-verse {
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            padding: 1.5rem;
+            border-left: 4px solid var(--gold-primary);
+            border-right: 4px solid var(--gold-primary);
+            background: rgba(201, 162, 39, 0.1);
+            border-radius: 10px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--navy-dark);
+            box-shadow: 0 6px 25px var(--shadow-gold);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px var(--shadow-gold);
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold-primary);
+            border: 2px solid var(--gold-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold-primary);
+            color: var(--navy-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Highlights Section */
+        .highlights {
+            padding: 6rem 2rem;
+            background: var(--navy-medium);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .highlight-card {
+            background: var(--navy-dark);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            border: 2px solid var(--gold-primary);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--shadow-gold), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .highlight-card:hover::before {
+            left: 100%;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow-gold);
+            border-color: var(--gold-light);
+        }
+
+        .highlight-icon {
+            font-size: 3.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-card h3 {
+            font-size: 1.8rem;
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+        }
+
+        .highlight-card p {
+            color: var(--gray-light);
+            line-height: 1.6;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 6rem 2rem;
+            background: var(--navy-dark);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--gray-light);
+            margin-bottom: 3rem;
+        }
+
+        .product-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 2rem;
+            background: var(--navy-medium);
+            color: var(--white);
+            border: 2px solid var(--gold-primary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--navy-dark);
+            transform: scale(1.05);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: var(--navy-medium);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(201, 162, 39, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 20px 50px var(--shadow-gold);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .product-badge.gourmet {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--navy-dark);
+        }
+
+        .product-badge.novidade {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(10, 22, 40, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-name {
+            font-size: 1.6rem;
+            color: var(--gold-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .product-description {
+            color: var(--gray-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .product-prices {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: var(--navy-dark);
+            border-radius: 10px;
+            border: 1px solid rgba(201, 162, 39, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .price-option:hover {
+            border-color: var(--gold-primary);
+            transform: translateX(5px);
+        }
+
+        .price-option input[type="radio"] {
+            margin-right: 0.75rem;
+            accent-color: var(--gold-primary);
+        }
+
+        .price-label {
+            color: var(--gray-light);
+            font-size: 0.95rem;
+        }
+
+        .price-value {
+            color: var(--gold-primary);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .product-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .product-btn {
+            padding: 0.9rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .product-btn.btn-buy {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+
+        .product-btn.btn-buy:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .product-btn.btn-details {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--navy-dark);
+        }
+
+        .product-btn.btn-details:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px var(--shadow-gold);
+        }
+
+        .product-btn.btn-flavor {
+            background: var(--navy-dark);
+            color: var(--gold-primary);
+            border: 2px solid var(--gold-primary);
+        }
+
+        .product-btn.btn-flavor:hover {
+            background: var(--gold-primary);
+            color: var(--navy-dark);
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--navy-dark) 0%, #0f1d36 100%);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--gray-light);
+            margin-bottom: 3rem;
+            text-align: justify;
+        }
+
+        .about-verse {
+            font-size: 1.4rem;
+            color: var(--gold-light);
+            font-style: italic;
+            padding: 2rem;
+            border: 3px solid var(--gold-primary);
+            border-radius: 15px;
+            background: rgba(201, 162, 39, 0.1);
+            margin: 3rem 0;
+        }
+
+        .about-values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .value-card {
+            background: var(--navy-medium);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--gold-primary);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow-gold);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+        }
+
+        .value-card h4 {
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .value-card p {
+            color: var(--gray-light);
+            line-height: 1.6;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 6rem 2rem;
+            background: var(--navy-medium);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            height: 300px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.2);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(10, 22, 40, 0.9), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            color: var(--gold-light);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            background: var(--navy-dark);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 3rem auto 0;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 2rem;
+            background: var(--navy-medium);
+            border-radius: 15px;
+            border: 2px solid rgba(201, 162, 39, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--gold-primary);
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--gold-primary);
+            min-width: 40px;
+        }
+
+        .contact-details h4 {
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-details p,
+        .contact-details a {
+            color: var(--gray-light);
+            line-height: 1.8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-details a:hover {
+            color: var(--gold-primary);
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--gold-primary);
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--navy-dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn.instagram {
+            background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+        }
+
+        .social-btn.facebook {
+            background: #3b5998;
+        }
+
+        .social-btn.whatsapp {
+            background: #25D366;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--navy-medium);
+            padding: 4rem 2rem 2rem;
+            border-top: 3px solid var(--gold-primary);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--gold-light);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--gray-light);
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold-primary);
+            padding-left: 5px;
+        }
+
+        .footer-logo {
+            max-width: 150px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-verse {
+            font-style: italic;
+            color: var(--gold-light);
+            margin-top: 1rem;
+            padding: 1rem;
+            border-left: 3px solid var(--gold-primary);
+            background: rgba(201, 162, 39, 0.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(201, 162, 39, 0.3);
+            color: var(--gray-light);
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+            z-index: 999;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 35px rgba(37, 211, 102, 0.7);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--navy-medium);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 3px solid var(--gold-primary);
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--gold-primary);
+            color: var(--navy-dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+            background: var(--gold-light);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            color: var(--gold-light);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-description {
+            color: var(--gray-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--navy-dark);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 6px 25px var(--shadow-gold);
+            z-index: 1500;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            animation: slideInRight 0.3s ease;
+        }
+
+        .toast.active {
+            display: flex;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(10, 22, 40, 0.98);
+                flex-direction: column;
+                padding: 3rem 2rem;
+                transition: left 0.3s ease;
+                gap: 2rem;
+            }
+
+            .navbar-menu.active {
+                left: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .navbar-whatsapp {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-verse {
+                font-size: 0.95rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-text {
+                font-size: 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <a href="#home">
+                    <img src="https://www.genspark.ai/api/files/s/CJ0DTRwE" alt="Shalom Salgados & Doces">
+                </a>
+            </div>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#products">Produtos</a></li>
+                <li><a href="#about">Sobre Nós</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+            <a href="https://wa.me/5531985149895?text=Ol%C3%A1%20shalom%20gostaria%20de%20fazer%20um%20pedido%20especial%20pode%20me%20ajudar%3F" class="navbar-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <canvas id="particles-canvas"></canvas>
+        <div class="hero-content">
+            <h1 class="hero-title">Shalom Salgados & Doces</h1>
+            <p class="hero-subtitle">Sabor que alimenta o corpo e a alma</p>
+            <div class="hero-verse">
+                "Provérbios 16:3 — Confie ao Senhor tudo o que você faz, e seus planos serão bem-sucedidos."
+            </div>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">
+                    <i class="fas fa-shopping-cart"></i> Ver Produtos
+                </a>
+                <a href="https://wa.me/5531985149895?text=Ol%C3%A1%20shalom%20gostaria%20de%20fazer%20um%20pedido%20especial%20pode%20me%20ajudar%3F" class="btn btn-secondary" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Fale Conosco
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section class="highlights">
+        <div class="container">
+            <div class="highlights-grid">
+                <div class="highlight-card fade-in">
+                    <i class="fas fa-medal highlight-icon"></i>
+                    <h3>Qualidade Premium</h3>
+                    <p>Ingredientes selecionados e receitas especiais para garantir o melhor sabor em cada produto.</p>
+                </div>
+                <div class="highlight-card fade-in">
+                    <i class="fas fa-birthday-cake highlight-icon"></i>
+                    <h3>Encomendas para Festas</h3>
+                    <p>Especializados em fazer sua festa inesquecível com doces e salgados deliciosos.</p>
+                </div>
+                <div class="highlight-card fade-in">
+                    <i class="fas fa-truck highlight-icon"></i>
+                    <h3>Entrega em Betim</h3>
+                    <p>Entregamos em toda região de Betim e arredores com todo cuidado e pontualidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Nossos Produtos</h2>
+            <p class="section-subtitle">Sabores feitos com amor e dedicação</p>
+
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="mini-pizzas">Mini Pizzas</button>
+                <button class="filter-btn" data-filter="salgados">Salgados</button>
+                <button class="filter-btn" data-filter="doces">Doces</button>
+                <button class="filter-btn" data-filter="bombons">Bombons Abertos</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Mini Pizza Frango -->
+                <div class="product-card fade-in" data-category="mini-pizzas">
+                    <span class="product-badge">MAIS PEDIDO</span>
+                    <div class="product-image-wrapper">
+                        <img src="https://www.genspark.ai/api/files/s/KfNIha9E" alt="Mini Pizza de Frango com Catupiry" class="product-image" loading="lazy">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Mini Pizza de Frango com Catupiry</h3>
+                        <p class="product-description">Deliciosa mini pizza com frango desfiado e catupiry cremoso, perfeita para festas e eventos.</p>
+                        <div class="product-prices">
+                            <label class="price-option">
+                                <input type="radio" name="price-pizza-frango" value="20un-R$29,90" checked>
+                                <span class="price-label">20 unidades</span>
+                                <span class="price-value">R$ 29,90</span>
+                            </label>
+                            <label class="price-option">
+                                <input type="radio" name="price-pizza-frango" value="30un-R$44,90">
+                                <span class="price-label">30 unidades</span>
+                                <span class="price-value">R$ 44,90</span>
+                            </label>
+                            <label class="price-option">
+                                <input type="radio" name="price-pizza-frango" value="50un-R$74,90">
+                                <span class="price-label">50 unidades</span>
+                                <span class="price-value">R$ 74,90</span>
+                            </label>
+                        </div>
+                        <div class="product-buttons">
+                            <a href="#" class="product-btn btn-buy" onclick="sendWhatsApp('Mini Pizza de Frango com Catupiry', this); return false;">
+                                <i class="fab fa-whatsapp"></i> Comprar Agora
+                            </a>
+                            <button class="product-btn btn-details" onclick="showDetails('Mini Pizza de Frango com Catupiry', 'https://sspark.genspark.ai/cfimages?u1=s2vbaqjVNdOV4gYK52CPgsazg8Ip5NzsybZe25xT1m14y%2FSP0efHxGfgAtSNw6H3qj3QLQkZ8tv18%2BpgmYBIeTSqBbjOvtDyIqhG%2B2Wf8TX7l2JUF5ighyjARN3GvaZXwqYj4yCqbQ6ny7E%3D&u2=LriUJLglJkzq8d6d&width=2560', 'Mini pizza artesanal com massa fofinha, recheio generoso de frango desfiado temperado com catupiry original. Ideal para aperitivos, festas infantis e eventos. Cada unidade é preparada com carinho e ingredientes de qualidade.')">
+                                <i class="fas fa-eye"></i> Ver Detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mini Pizza Calabresa -->
+                <div class="product-card fade-in" data-category="mini-pizzas">
+                    <div class="product-image-wrapper">
+                        <img src="https://www.genspark.ai/api/files/s/KLTHb9e7" alt="Mini Pizza de Calabresa" class="product-image" loading="lazy">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Mini Pizza de Calabresa</h3>
+                        <p class="product-description">Mini pizza tradicional de calabresa com queijo mussarela e temperos especiais.</p>
+                        <div class="product-prices">
+                            <label class="price-option">
+                                <input type="radio" name="price-pizza-calabresa" value="20un-R$34,90" checked>
+                                <span class="price-label">20 unidades</span>
+                                <span class="price-value">R$ 34,90</span>
+                            </label>
+                            <label class="price-option">
+                                <input type="radio" name="price-pizza-calabresa" value="30un-R$49,90">
+                                <span class="price-label">30 unidades</span>
+                                <span class="price-value">R$ 49,90</span>
+                            </label>
+                            <label class="price-option">
+                                <input type="radio" name="price-pizza-calabresa" value="50un-R$84,90">
+                                <span class="price-label">50 unidades</span>
+                                <span class="price-value">R$ 84,90</span>
+                            </label>
+                        </div>
+                        <div class="product-buttons">
+                            <a href="#" class="product-btn btn-buy" onclick="sendWhatsApp('Mini Pizza de Calabresa', this); return false;">
+                                <i class="fab fa-whatsapp"></i> Comprar Agora
+                            </a>
+                            <button class="product-btn btn-details" onclick="showDetails('Mini Pizza de Calabresa', 'https://sspark.genspark.ai/cfimages?u1=kgEayz7fJP%2B5379OGmIUyT16SRR2EuIWrqVkheDUMDrp7B2SCRApN6MlNwo64hllRodnmLwLKi%2FqEq3E%2BmYWB39ljIFkZwnoYJ3AaKRjVNBQbQMUBL5a3CYO6G3856jd4A%3D%3D&u2=g1lEOvlBTM4hTxoa&width=2560', 'Mini pizza sabor calabresa com rodelas de calabresa defumada de qualidade, mussarela derretida e orégano. Perfeita para quem ama o clássico sabor de calabresa.')">
+                                <i class="fas fa-eye"></i> Ver Detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coxinha com Catupiry -->
+                <div class="product-card fade-in" data-category="salgados">
+                    <span class="product-badge">FRITO OU CONGELADO</span>
+                    <div class="product-image-wrapper">
+                        <img src="https://sspark.genspark.ai/cfimages?u1=%2FEltCJuKyBf4td1X10cpEBDLXgnvpQU2ndFPWGH8sfFULxeoAKV3gik%2Fy%2B8lZTz67YDDGq2Bj9Di%2BCuWs6Hkvguc6LqMmycdJoL2%2BQgPmuatLNKeB9dw44ZzQUwkEG2tPsNJzg%3D%3D&u2=KmRXjqf0N5yW%2FXJM&width=2560" alt="Coxinha com Catupiry" class="product-image">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Coxinha com Catupiry</h3>
+                        <p class="product-description">Coxinha tradicional com frango desfiado e catupiry cremoso. Disponível frita ou congelada.</p>
+                        <div class="product-prices">
+                            <label class="price-option">
+                                <input type="radio" name="price-coxinha" value="30un-Frito-R$32,90" checked>
+                                <span class="price-label">30 unidades (Frito)</span>
+                                <span class="price-value">R$ 32,90</span>
+                            </label>
+                            <label class="price-option">
+                                <input type="radio" name="price-coxinha" value="30un-Congelado-R$26,90">
+                                <span class="price-label">30 unidades (Congelado)</span>
+                                <span class="price-value">R$ 26,90</span>
+                            </label>
+                        </div>
+                        <div class="product-buttons">
+                            <a href="#" class="product-btn btn-buy" onclick="sendWhatsApp('Coxinha com Catupiry', this); return false;">
+                                <i class="fab fa-whatsapp"></i> Comprar Agora
+                            </a>
+                            <button class="product-btn btn-details" onclick="showDetails('Coxinha com Catupiry', 'https://sspark.genspark.ai/cfimages?u1=%2FEltCJuKyBf4td1X10cpEBDLXgnvpQU2ndFPWGH8sfFULxeoAKV3gik%2Fy%2B8lZTz67YDDGq2Bj9Di%2BCuWs6Hkvguc6LqMmycdJoL2%2BQgPmuatLNKeB9dw44ZzQUwkEG2tPsNJzg%3D%3D&u2=KmRXjqf0N5yW%2FXJM&width=2560', 'A coxinha mais amada do Brasil! Massa sequinha e crocante, recheio abundante de frango desfiado com catupiry original. Opção frita: pronta para consumir. Opção congelada: você frita em casa quando quiser.')">
+                                <i class="fas fa-eye"></i> Ver Detalhes
+                            </button>
+                            <button class="product-btn btn-flavor">
+                                <i class="fas fa-utensils"></i> Escolher Opção
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Maravilha -->
+                <div class="product-card fade-in" data-category="salgados">
+                    <div class="product-image-wrapper">
+                        <img src="https://sspark.genspark.ai/cfimages?u1=UfjJZc0LBnb9JnEyq4BtEJUwrTarJ7tKmq2J9RsER1ZOvryNt3oFcrgoyEBcC3n5f0wmiS3%2B0TF9GX4dry8IkCTydQxP%2FhK8ASZsX2CyziEh90t1l8dLebv8CB9da4N2DNAw4U8JgAdy5EElvY4gxcKmMcRJm98DwQUDXnuXy%2BfSkjr%2BKycGr3o7HTX4SqHUOY5akf%2BzBqlU%2FycvS1saVVc%2FcO%2B3ghH5zp%2FnYF%2BkwCydte3SSa%2FoJ5QII09RyjDrOdJZx8A%2BoMCcs7NjQFYFCrI%3D&u2=uyEmdDmmKHODPuui&width=2560" alt="Maravilha" class="product-image">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Maravilha</h3>
+                        <p class="product-description">Salgado especial com recheio cremoso e irresistível. Disponível frito ou congelado.</p>
+                        <div class="product-prices">
+                            <label class="price-option">
+                                <input type="radio" name="price-maravilha" value="30un-Frito-R$32,90" checked>
+                                <span class="price-label">30 unidades (Frito)</span>
+                                <span class="price-value">R$ 32,90</span>
+                            </label>
+                            <label class="price-option">
+                                <input type="radio" name="price-maravilha" value="30un-Congelado-R$26,90">
+                                <span class="price-label">30 unidades (Congelado)</span>
+                                <span class="price-value">R$ 26,90</span>
+                            </label>
+                        </div>
+                        <div class="product-buttons">
+                            <a href="#" class="product-btn btn-buy" onclick="sendWhatsApp('Maravilha', this); return false;">
+                                <i class="fab fa-whatsapp"></i> Comprar Agora
+                            </a>
+                            <button class="product-btn btn-details" onclick="showDetails('Maravilha', 'https://sspark.genspark.ai/cfimages?u1=UfjJZc0LBnb9JnEyq4BtEJUwrTarJ7tKmq2J9RsER1ZOvryNt3oFcrgoyEBcC3n5f0wmiS3%2B0TF9GX4dry8IkCTydQxP%2FhK8ASZsX2CyziEh90t1l8dLebv8CB9da4N2DNAw4U8JgAdy5EElvY4gxcKmMcRJm98DwQUDXnuXy%2BfSkjr%2BKycGr3o7HTX4SqHUOY5akf%2BzBqlU%2FycvS1saVVc%2FcO%2B3ghH5zp%2FnYF%2BkwCydte3SSa%2FoJ5QII09RyjDrOdJZx8A%2BoMCcs7NjQFYFCrI%3D&u2=uyEmdDmmKHODPuui&width=2560', 'Nosso salgado Maravilha leva esse nome por um motivo: é realmente maravilhoso! Massa crocante e recheio especial que conquista a todos.')">
+                                <i class="fas fa-eye"></i> Ver Detalhes
+                            </button>
+                            <button class="product-btn btn-flavor">
+                                <i class="fas fa-utensils"></i> Escolher Opção
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brigadeiro Gourmet -->
+                <div class="product-card fade-in" data-category="doces">
+                    <span class="product-badge gourmet">GOURMET</span>
+                    <div class="product-image-wrapper">
+                        <img src="https://www.genspark.ai/api/files/s/ydoimJ2W" alt="Brigadeiro Gourmet" class="product-image" loading="lazy">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Brigadeiro Gourmet</h3>
+                        <p class="product-description">Brigadeiro gourmet feito com chocolate nobre, cremoso e irresistível.</p>
+                        <div class="product-prices">
+                            <label class="price-option">
+                                <input type="radio" name="price-brigadeiro" value="50un-R$59,90" checked>
+                                <span class="price-label">50 unidades</span>
+                                <span class="price-value">R$ 59,90</span>
+                            </label>
+                            <label class="price-option">
+                                <input type="radio" name="price-brigadeiro" value="100un-R$99,90">
+                                <span class="price-label">100 unidades</span>
+                                <span class="price-value">R$ 99,90</span>
+                            </label>
+                        </div>
+                        <div class="product-buttons">
+                            <a href="#" class="product-btn btn-buy" onclick="sendWhatsApp('Brigadeiro Gourmet', this); return false;">
+                                <i class="fab fa-whatsapp"></i> Comprar Agora
+                            </a>
+                            <button class="product-btn btn-details" onclick="showDetails('Brigadeiro Gourmet', 'https://sspark.genspark.ai/cfimages?u1=SVck1Mb3F0503CDr%2FFc4dLXA47EJxjd8wRPUAg5tBZhCK1PmfWBlUb1F30tVyf07Rh6f802QgztV2ZPW00ccZAGYSTAdvkBOobEP8cUk9dj9n4Kjqcc4TFwhoH7aWKvxBTR5CQ%3D%3D&u2=QOZ%2BbM1x9%2BIENU6k&width=2560', 'Brigadeiro gourmet preparado com chocolate nobre belga, leite condensado de qualidade e finalizado com granulado premium. Cada brigadeiro é uma explosão de sabor.')">
+                                <i class="fas fa-eye"></i> Ver Detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beijinho -->
+                <div class="product-card fade-in" data-category="doces">
+                    <div class="product-image-wrapper">
+                        <img src="https://www.genspark.ai/api/files/s/8DtJYIpi" alt="Beijinho" class="product-image" loading="lazy">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Beijinho</h3>
+                        <p class="product-description">Beijinho tradicional com coco ralado e leite condensado, finalizado com cravo.</p>
+                        <div class="product-prices">
+                            <label class="price-option">
+                                <input type="radio" name="price-beijinho" value="50un-R$59,90" checked>
+                                <span class="price-label">50 unidades</span>
+                                <span class="price-value">R$ 59,90</span>
+                            </label>
+                            <label class="price-option">
+                                <input type="radio" name="price-beijinho" value="100un-R$99,90">
+                                <span class="price-label">100 unidades</span>
+                                <span class="price-value">R$ 99,90</span>
+                            </label>
+                        </div>
+                        <div class="product-buttons">
+                            <a href="#" class="product-btn btn-buy" onclick="sendWhatsApp('Beijinho', this); return false;">
+                                <i class="fab fa-whatsapp"></i> Comprar Agora
+                            </a>
+                            <button class="product-btn btn-details" onclick="showDetails('Beijinho', 'https://sspark.genspark.ai/cfimages?u1=cFee1uSS56Sg9%2Fb16pLua5YFf1EZJv4UrZZ27AwKLhp7M7qmbtrmFU0jNsVnP8hXrnTRP7gzzvf%2Fo8j0PROeqbXq670DCo4UiZon8X1FLvmO8U51%2F1u4LF8%3D&u2=Fsj2l4Sv1fE2ASxP&width=2560', 'O clássico beijinho brasileiro feito com coco fresco ralado, leite condensado de primeira qualidade e finalizado com cravo da índia. Cremoso, suave e delicioso.')">
+                                <i class="fas fa-eye"></i> Ver Detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bombom Aberto de Uva -->
+                <div class="product-card fade-in" data-category="bombons">
+                    <span class="product-badge novidade">NOVIDADE</span>
+                    <div class="product-image-wrapper">
+                        <img src="https://www.genspark.ai/api/files/s/OJlTkzCY" alt="Bombom Aberto de Uva" class="product-image" loading="lazy">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Bombom Aberto de Uva</h3>
+                        <p class="product-description">Sobremesa irresistível com camadas de brigadeiro e uvas frescas.</p>
+                        <div class="product-prices">
+                            <label class="price-option">
+                                <input type="radio" name="price-bombom-uva" value="Médio-R$59,90" checked>
+                                <span class="price-label">Tamanho Médio</span>
+                                <span class="price-value">R$ 59,90</span>
+                            </label>
+                            <label class="price-option">
+                                <input type="radio" name="price-bombom-uva" value="Grande-R$69,90">
+                                <span class="price-label">Tamanho Grande</span>
+                                <span class="price-value">R$ 69,90</span>
+                            </label>
+                        </div>
+                        <div class="product-buttons">
+                            <a href="#" class="product-btn btn-buy" onclick="sendWhatsApp('Bombom Aberto de Uva', this); return false;">
+                                <i class="fab fa-whatsapp"></i> Comprar Agora
+                            </a>
+                            <button class="product-btn btn-details" onclick="showDetails('Bombom Aberto de Uva', 'https://sspark.genspark.ai/cfimages?u1=zKjf4Cjz0kyC40osNVa%2F9GLheAgjRwcqEvmXzN98NQHCkNdAyYXGwORdyEbCmb%2FMQhFCYR9unb%2BklGe4Pfg8eGQ6hW4Z%2BZnHYr%2Ft0X1zwFwstpVngTCRlHSicRQ%2BjT08UEshYECEOjYQqg%3D%3D&u2=aki6aYc2AU96Jove&width=2560', 'Sobremesa de dar água na boca! Camadas alternadas de brigadeiro tradicional e brigadeiro branco, intercaladas com uvas verdes frescas e suculentas. Finalizado com ganache de chocolate. Servido em travessa.')">
+                                <i class="fas fa-eye"></i> Ver Detalhes
+                            </button>
+                            <button class="product-btn btn-flavor">
+                                <i class="fas fa-utensils"></i> Escolher Tamanho
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bombom Aberto de Morango -->
+                <div class="product-card fade-in" data-category="bombons">
+                    <span class="product-badge novidade">NOVIDADE</span>
+                    <div class="product-image-wrapper">
+                        <img src="https://www.genspark.ai/api/files/s/9NKM58dc" alt="Bombom Aberto de Morango" class="product-image" loading="lazy">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Bombom Aberto de Morango</h3>
+                        <p class="product-description">Deliciosa sobremesa com morangos frescos e brigadeiro cremoso.</p>
+                        <div class="product-prices">
+                            <label class="price-option">
+                                <input type="radio" name="price-bombom-morango" value="Médio-R$69,90" checked>
+                                <span class="price-label">Tamanho Médio</span>
+                                <span class="price-value">R$ 69,90</span>
+                            </label>
+                        </div>
+                        <div class="product-buttons">
+                            <a href="#" class="product-btn btn-buy" onclick="sendWhatsApp('Bombom Aberto de Morango', this); return false;">
+                                <i class="fab fa-whatsapp"></i> Comprar Agora
+                            </a>
+                            <button class="product-btn btn-details" onclick="showDetails('Bombom Aberto de Morango', 'https://sspark.genspark.ai/cfimages?u1=15Ze9e4v2XKGR6p14IqzJuQfeH%2B3inzKkzp3ttee2QHkN697n799x0SesTzLHUoyNe7u%2FRI%2BvC%2FNv8sJwe82hAdVYK3ixUOYtJznYWGhpCJUWoMYFnE%2FYIL0C0K08zuC%2Be8aSA8%3D&u2=t2Th6HggFMUUc%2Bd%2B&width=2560', 'Uma explosão de sabor e frescor! Camadas generosas de brigadeiro tradicional e brigadeiro de leite ninho, intercaladas com morangos frescos fatiados. Finalizado com chocolate derretido. Perfeito para ocasiões especiais.')">
+                                <i class="fas fa-eye"></i> Ver Detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Nossa História</h2>
+            <div class="about-content">
+                <p class="about-text">
+                    A <strong>Shalom Salgados & Doces</strong> nasceu de um sonho temperado com fé, amor e dedicação. O nome <em>Shalom</em> — palavra hebraica que significa paz, completude e bênção — reflete o propósito de cada receita: levar alegria, sabor e bem-estar para cada mesa que nos honra com sua escolha.
+                </p>
+                <p class="about-text">
+                    Acreditamos que cozinhar é um ato de cuidado, e cada docinho e salgadinho é preparado com ingredientes selecionados e muito carinho, como se estivéssemos fazendo para nossa própria família. Da nossa cozinha para a sua festa — que cada mordida seja uma bênção.
+                </p>
+                <div class="about-verse">
+                    "Provérbios 16:3 — Confie ao Senhor tudo o que você faz, e seus planos serão bem-sucedidos."
+                </div>
+
+                <div class="about-values">
+                    <div class="value-card fade-in">
+                        <i class="fas fa-heart value-icon"></i>
+                        <h4>Amor e Dedicação</h4>
+                        <p>Cada produto é feito com carinho e atenção aos detalhes, como se fosse para nossa própria família.</p>
+                    </div>
+                    <div class="value-card fade-in">
+                        <i class="fas fa-leaf value-icon"></i>
+                        <h4>Ingredientes Selecionados</h4>
+                        <p>Utilizamos apenas ingredientes de primeira qualidade para garantir o melhor sabor.</p>
+                    </div>
+                    <div class="value-card fade-in">
+                        <i class="fas fa-cross value-icon"></i>
+                        <h4>Fé e Propósito</h4>
+                        <p>Nosso trabalho é guiado pela fé e pelo desejo de abençoar cada cliente com nossos produtos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Nossa Galeria</h2>
+            <p class="section-subtitle">Momentos deliciosos registrados</p>
+
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img src="https://www.genspark.ai/api/files/s/KfNIha9E" alt="Mini Pizzas" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Mini Pizzas Deliciosas</span>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=%2FEltCJuKyBf4td1X10cpEBDLXgnvpQU2ndFPWGH8sfFULxeoAKV3gik%2Fy%2B8lZTz67YDDGq2Bj9Di%2BCuWs6Hkvguc6LqMmycdJoL2%2BQgPmuatLNKeB9dw44ZzQUwkEG2tPsNJzg%3D%3D&u2=KmRXjqf0N5yW%2FXJM&width=2560" alt="Coxinhas">
+                    <div class="gallery-overlay">
+                        <span>Coxinhas Crocantes</span>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://www.genspark.ai/api/files/s/ydoimJ2W" alt="Brigadeiros" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Brigadeiros Gourmet</span>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://www.genspark.ai/api/files/s/OJlTkzCY" alt="Bombom de Uva" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Bombom de Uva</span>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://www.genspark.ai/api/files/s/8DtJYIpi" alt="Beijinhos" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Beijinhos Tradicionais</span>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://www.genspark.ai/api/files/s/KWp4fzXo" alt="Bolo Especial" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Bolos Para Festas</span>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://www.genspark.ai/api/files/s/9NKM58dc" alt="Bombom de Morango" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Bombons Abertos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <p class="section-subtitle">Estamos prontos para atender você</p>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item fade-in">
+                        <i class="fab fa-whatsapp contact-icon"></i>
+                        <div class="contact-details">
+                            <h4>WhatsApp</h4>
+                            <a href="https://wa.me/5531985149895" target="_blank">(31) 98514-9895</a>
+                            <p>Atendimento de segunda a sábado<br>Das 8h às 18h</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item fade-in">
+                        <i class="fas fa-map-marker-alt contact-icon"></i>
+                        <div class="contact-details">
+                            <h4>Endereço</h4>
+                            <p>Rua Osvaldo Rodrigues Pereira, 756<br>Jardim Brasília, Betim - MG<br>CEP: 32671-652</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item fade-in">
+                        <i class="fas fa-building contact-icon"></i>
+                        <div class="contact-details">
+                            <h4>CNPJ</h4>
+                            <p>61.152.457/0001-06</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item fade-in">
+                        <i class="fas fa-share-alt contact-icon"></i>
+                        <div class="contact-details">
+                            <h4>Redes Sociais</h4>
+                            <div class="social-links">
+                                <a href="https://www.instagram.com/shalom__salgados_e_doces" class="social-btn instagram" target="_blank" title="Instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="https://wa.me/5531985149895?text=Ol%C3%A1%20shalom%20gostaria%20de%20fazer%20um%20pedido%20especial%20pode%20me%20ajudar%3F" class="social-btn whatsapp" target="_blank" title="WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-container fade-in">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3751.8506842892657!2d-44.1935028!3d-19.9682377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa69725c0d8b7b9%3A0x8e5f3a1c2d4e6f7a!2sR.%20Osvaldo%20Rodrigues%20Pereira%2C%20756%20-%20Jardim%20Bras%C3%ADlia%2C%20Betim%20-%20MG%2C%2032671-652!5e0!3m2!1spt-BR!2sbr!4v1647892345678!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="https://www.genspark.ai/api/files/s/CJ0DTRwE" alt="Shalom Logo" class="footer-logo">
+                <p>Sabor que alimenta o corpo e a alma</p>
+                <div class="footer-verse">
+                    "Provérbios 16:3 — Confie ao Senhor tudo o que você faz, e seus planos serão bem-sucedidos."
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <a href="#home">Início</a>
+                <a href="#products">Produtos</a>
+                <a href="#about">Sobre Nós</a>
+                <a href="#contact">Contato</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Produtos</h3>
+                <a href="#products">Mini Pizzas</a>
+                <a href="#products">Salgados</a>
+                <a href="#products">Doces</a>
+                <a href="#products">Bombons Abertos</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Informações</h3>
+                <p><strong>CNPJ:</strong> 61.152.457/0001-06</p>
+                <p><strong>Endereço:</strong><br>Rua Osvaldo Rodrigues Pereira, 756<br>Jardim Brasília, Betim - MG<br>32671-652</p>
+                <p><strong>WhatsApp:</strong><br>(31) 98514-9895</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Shalom Salgados & Doces. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5531985149895?text=Ol%C3%A1%20shalom%20gostaria%20de%20fazer%20um%20pedido%20especial%20pode%20me%20ajudar%3F" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <h2 id="modalTitle" class="modal-title"></h2>
+            <p id="modalDescription" class="modal-description"></p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Redirecionando para o WhatsApp...</span>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            navbarMenu.classList.toggle('active');
+            const icon = mobileMenuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.navbar-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navbarMenu.classList.remove('active');
+                const icon = mobileMenuToggle.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // Canvas particles animation
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 100;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.5 + 0.3;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(201, 162, 39, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Product filters
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                productCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // WhatsApp send function
+        function sendWhatsApp(productName, button) {
+            const card = button.closest('.product-card');
+            const selectedOption = card.querySelector('input[type="radio"]:checked');
+            const quantity = selectedOption.value;
+
+            const message = `Olá shalom, estou interessado em comprar ${productName} (${quantity}). Pode me ajudar?`;
+            const whatsappUrl = `https://wa.me/5531985149895?text=${encodeURIComponent(message)}`;
+
+            showToast('Redirecionando para o WhatsApp...');
+            
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+            }, 500);
+        }
+
+        // Show product details modal
+        function showDetails(title, image, description) {
+            const modal = document.getElementById('productModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalImage = document.getElementById('modalImage');
+            const modalDescription = document.getElementById('modalDescription');
+
+            modalTitle.textContent = title;
+            modalImage.src = image;
+            modalDescription.textContent = description;
+
+            modal.classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('productModal').addEventListener('click', (e) => {
+            if (e.target.id === 'productModal') {
+                closeModal();
+            }
+        });
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('active');
+
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
